@@ -1,5 +1,5 @@
 # Basic usage of Sally7
-This page details the `S7Connection` API to get you started with connecting, reading and writing using Sally7. Be sure to `await` the `async` (`Open`, `Read`, `Write`) methods to get the actual results and exceptions.
+This page details the `S7Connection` API to get you started with connecting, reading and writing using Sally7. Be sure to `await` the `async` (`OpenAsync`, `ReadAsync`, `WriteAsync`) methods to get the actual results and exceptions.
 
 ## Creating a connection
 
@@ -36,7 +36,7 @@ In the connection details you can find (and change) the TSAP identifiers.
 
 ## Opening the connection
 ```csharp
-await conn.Open();
+await conn.OpenAsync();
 ```
 
 ## Creating DataItems to read or write
@@ -80,7 +80,7 @@ If there is any error, an exception will be thrown.
 If there are any errors specific to a DataItem, an `AggregateException` will be thrown with `InnerExceptions` for every DataItem where the read failed.
 
 ```csharp
-await conn.Read(dataItem1, dataItem2, dataBit30);
+await conn.ReadAsync(dataItem1, dataItem2, dataBit30);
 Console.WriteLine($"Read values dataItem1: {dataItem1.Value}, dataItem2: {dataItem2.Value}, dataBit30: {dataBit30.Value}.");
 ```
 
@@ -93,7 +93,7 @@ dataItem1.Value = 312;
 dataItem2.Value = short.MaxValue;
 dataBit30.Value = true;
 
-await conn.Write(dataItem1, dataItem2, dataBit30);
+await conn.WriteAsync(dataItem1, dataItem2, dataBit30);
 ```
 
 ## Closing the connection
